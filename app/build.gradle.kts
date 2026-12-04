@@ -22,6 +22,19 @@ android {
             keyPassword = "senha123"
         }
     }	
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("fixa")
+        }
+        // Release: sem "debuggable", com R8 (código menor e mais rápido). Mesma keystore, então instala por cima.
+        release {
+            signingConfig = signingConfigs.getByName("fixa")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
 	
     buildFeatures { buildConfig = true }
 	compileOptions {
